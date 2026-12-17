@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "src/reliable_importer/experiments.py", line 24, in chaining
+    float(row["grade"])
+ValueError: could not convert string to float: 'wrong'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "src/reliable_importer/experiments.py", line 31, in show_causes
+    chaining()
+  File "src/reliable_importer/experiments.py", line 26, in chaining
+    raise RecordValidationError("Хибний бал") from error
+reliable_importer.exceptions.RecordValidationError: Хибний бал
+ID: ValueError -> RecordValidationError

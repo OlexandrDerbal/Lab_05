@@ -23,7 +23,7 @@ class ImportTests(unittest.TestCase):
         self.source = self.root / "data/products.csv"
         self.target = self.root / "output/products.json"
         self.log = self.root / "logs/import.log"
-        self.text = Path("config.yaml").read_text(encoding="utf-8")
+        self.text = Path(__file__).with_name("default.yaml").read_text(encoding="utf-8")
         self.cfg.write_text(self.text, encoding="utf-8")
         generate(self.source, 1000, True)
 
