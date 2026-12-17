@@ -1,0 +1,12 @@
+version: 1
+input:
+  path: data/products.csv
+output:
+  path: output/products.json
+processing:
+  minimum_stock: 3
+  skip_invalid: true
+  categories: [Техніка, Аксесуари, Аудіо]
+logging:
+  level: INFO
+  path: logs/import.log
