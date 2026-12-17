@@ -4,7 +4,7 @@ from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from typing import TextIO
+from typing import IO
 
 from domain_app.models import InventoryItem
 
@@ -12,14 +12,14 @@ from .exceptions import ExportError
 
 
 @contextmanager
-def atomic_output(target: Path) -> Iterator[TextIO]:
+def atomic_output(target: Path) -> Iterator[IO[str]]:
     temp: Path | None = None
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile("w", encoding="utf-8", dir=target.parent,
                                 suffix=".tmp", delete=False) as file:
             temp = Path(file.name)
-            yield file
+            yield file.file
             file.flush()
             os.fsync(file.fileno())
         temp.replace(target)
